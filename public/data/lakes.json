@@ -1,0 +1,292 @@
+[
+  {
+    "id": "Maggiore",
+    "slug": "maggiore",
+    "name": "L. Maggiore",
+    "altitude": 193,
+    "area": 212.51,
+    "volume": 37,
+    "latitude": 46,
+    "longitude": 8.6
+  },
+  {
+    "id": "Lower-Lugano",
+    "slug": "lower-lugano",
+    "name": "Lower L. Lugano",
+    "altitude": 271,
+    "area": 20,
+    "volume": 1.14,
+    "latitude": 46,
+    "longitude": 8.9
+  },
+  {
+    "id": "Upper-Lugano",
+    "slug": "upper-lugano",
+    "name": "Upper L. Lugano",
+    "altitude": 271,
+    "area": 27.3,
+    "volume": 4.69,
+    "latitude": 46,
+    "longitude": 9
+  },
+  {
+    "id": "Geneva",
+    "slug": "geneva",
+    "name": "L. Geneva",
+    "altitude": 372,
+    "area": 582.21,
+    "volume": 89,
+    "latitude": 46.5,
+    "longitude": 6.5
+  },
+  {
+    "id": "Lower-Constance",
+    "slug": "lower-constance",
+    "name": "Lower L. Constance",
+    "altitude": 395,
+    "area": 26.59,
+    "volume": 0.8,
+    "latitude": 47.7,
+    "longitude": 9.1
+  },
+  {
+    "id": "Upper-Constance",
+    "slug": "upper-constance",
+    "name": "Upper L. Constance",
+    "altitude": 395,
+    "area": 481.72,
+    "volume": 47.6,
+    "latitude": 47.7,
+    "longitude": 9.4
+  },
+  {
+    "id": "Upper-Zurich",
+    "slug": "upper-zurich",
+    "name": "Upper L. Zürich",
+    "altitude": 406,
+    "area": 20.3,
+    "volume": 0.47,
+    "latitude": 47.2,
+    "longitude": 8.9
+  },
+  {
+    "id": "Lower-Zurich",
+    "slug": "lower-zurich",
+    "name": "Lower L. Zürich",
+    "altitude": 406,
+    "area": 66.6,
+    "volume": 3.36,
+    "latitude": 47.3,
+    "longitude": 8.7
+  },
+  {
+    "id": "Walen",
+    "slug": "walen",
+    "name": "Walensee",
+    "altitude": 419,
+    "area": 24.14,
+    "volume": 2.5,
+    "latitude": 47.1,
+    "longitude": 9.2
+  },
+  {
+    "id": "Rot",
+    "slug": "rot",
+    "name": "Rotsee",
+    "altitude": 419,
+    "area": 0.47,
+    "volume": 0.0038,
+    "latitude": 47.1,
+    "longitude": 8.3
+  },
+  {
+    "id": "Biel",
+    "slug": "biel",
+    "name": "L. Biel",
+    "altitude": 429,
+    "area": 39.3,
+    "volume": 1.12,
+    "latitude": 47.1,
+    "longitude": 7.2
+  },
+  {
+    "id": "Murten",
+    "slug": "murten",
+    "name": "L. Murten",
+    "altitude": 429,
+    "area": 23,
+    "volume": 0.55,
+    "latitude": 46.9,
+    "longitude": 7.1
+  },
+  {
+    "id": "Neuchatel",
+    "slug": "neuchatel",
+    "name": "L. Neuchâtel",
+    "altitude": 429,
+    "area": 217.9,
+    "volume": 13.77,
+    "latitude": 46.9,
+    "longitude": 6.9
+  },
+  {
+    "id": "Lucerne-Alpnacher",
+    "slug": "lucerne-alpnacher",
+    "name": "L. Alpnach",
+    "altitude": 434,
+    "area": 4.76,
+    "volume": 0.1,
+    "latitude": 47,
+    "longitude": 8.3
+  },
+  {
+    "id": "Lucerne-Gersauer",
+    "slug": "lucerne-gersauer",
+    "name": "L. Lucerne, Gersauer Becken",
+    "altitude": 434,
+    "area": 30.27,
+    "volume": 4.41,
+    "latitude": 47,
+    "longitude": 8.5
+  },
+  {
+    "id": "Lucerne-Kreuztrichter",
+    "slug": "lucerne-kreuztrichter",
+    "name": "L. Lucerne, Kreuztrichter",
+    "altitude": 434,
+    "area": 58.92,
+    "volume": 4.35,
+    "latitude": 47,
+    "longitude": 8.4
+  },
+  {
+    "id": "Lucerne-Urnersee",
+    "slug": "lucerne-urnersee",
+    "name": "L. Lucerne, Urnersee",
+    "altitude": 434,
+    "area": 22,
+    "volume": 3.16,
+    "latitude": 47,
+    "longitude": 8.6
+  },
+  {
+    "id": "Greifen",
+    "slug": "greifen",
+    "name": "Greifensee",
+    "altitude": 435,
+    "area": 8.45,
+    "volume": 0.15,
+    "latitude": 47.3,
+    "longitude": 8.7
+  },
+  {
+    "id": "Pfaffikon",
+    "slug": "pfaffikon",
+    "name": "Pfäffikersee",
+    "altitude": 537,
+    "area": 3.2,
+    "volume": 0.059,
+    "latitude": 47.4,
+    "longitude": 8.8
+  },
+  {
+    "id": "Brienz",
+    "slug": "brienz",
+    "name": "L. Brienz",
+    "altitude": 564,
+    "area": 29.8,
+    "volume": 5.17,
+    "latitude": 46.7,
+    "longitude": 8
+  },
+  {
+    "id": "Klontaler",
+    "slug": "klontaler",
+    "name": "Klöntalersee",
+    "altitude": 848,
+    "area": 3.3,
+    "volume": 0.056,
+    "latitude": 47,
+    "longitude": 9
+  },
+  {
+    "id": "Poschiavo",
+    "slug": "poschiavo",
+    "name": "Lago di Poschiavo",
+    "altitude": 962,
+    "area": 1.98,
+    "volume": 0.12,
+    "latitude": 46.3,
+    "longitude": 10.1
+  },
+  {
+    "id": "Joux",
+    "slug": "joux",
+    "name": "Lac de Joux",
+    "altitude": 1004,
+    "area": 8.77,
+    "volume": 0.145,
+    "latitude": 46.6,
+    "longitude": 6.3
+  },
+  {
+    "id": "LacdelHongrin",
+    "slug": "lacdelhongrin",
+    "name": "Lac de l'Hongrin",
+    "altitude": 1250,
+    "area": 1.6,
+    "volume": 0.0532,
+    "latitude": 46.4,
+    "longitude": 7
+  },
+  {
+    "id": "LakeDavos",
+    "slug": "lakedavos",
+    "name": "L. Davos",
+    "altitude": 1558,
+    "area": 0.59,
+    "volume": 0.0156,
+    "latitude": 46.5,
+    "longitude": 9.9
+  },
+  {
+    "id": "Oeschinensee",
+    "slug": "oeschinensee",
+    "name": "Oeschinensee",
+    "altitude": 1578,
+    "area": 1.16,
+    "volume": 0.0402,
+    "latitude": 46.3,
+    "longitude": 7.7
+  },
+  {
+    "id": "StMoritz",
+    "slug": "stmoritz",
+    "name": "L. St. Moritz",
+    "altitude": 1768,
+    "area": 0.78,
+    "volume": 0.02,
+    "latitude": 46.5,
+    "longitude": 9.8
+  },
+  {
+    "id": "Silvaplana",
+    "slug": "silvaplana",
+    "name": "L. Silvaplana",
+    "altitude": 1791,
+    "area": 2.71,
+    "volume": 0.14,
+    "latitude": 46.4,
+    "longitude": 9.8
+  },
+  {
+    "id": "Sils",
+    "slug": "sils",
+    "name": "L. Sils",
+    "altitude": 1797,
+    "area": 4.11,
+    "volume": 0.137,
+    "latitude": 46.4,
+    "longitude": 9.7
+  }
+]
