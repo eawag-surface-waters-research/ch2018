@@ -54,7 +54,7 @@ To refresh the data from S3: `npm run fetch-data`.
 ## Deployment
 
 `.github/workflows/deploy.yml` typechecks, tests and builds every push and pull request, and
-deploys `main` to GitHub Pages. In the repository settings, **Pages → Source** must be set to
+deploys the default branch to GitHub Pages. In the repository settings, **Pages → Source** must be set to
 **GitHub Actions**.
 
 The site is served from `/ch2018/`. To move it to a custom domain or another path, change
