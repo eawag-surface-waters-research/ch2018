@@ -66,7 +66,7 @@ export function meta({ loaderData }: Route.MetaArgs) {
   if (!loaderData) return [{ title: `Lake not found | ${SITE_NAME}` }];
   const { lake, description } = loaderData;
   const url = pageUrl(`/lakes/${lake.slug}`);
-  const title = `${lake.name}: water temperature projections to 2100 | ${SITE_NAME}`;
+  const title = `${lake.name}: water temperature projections to 2099 | ${SITE_NAME}`;
   return [
     { title },
     { name: "description", content: description },
@@ -463,6 +463,7 @@ export default function LakePage({ loaderData }: Route.ComponentProps) {
             >
               Seasonal cycle of temperature (CSV)
             </button>
+            . Days are numbered as in a leap year: day 60 is 29 February and covers leap years only.
           </li>
           <li>
             <button
@@ -479,9 +480,9 @@ export default function LakePage({ loaderData }: Route.ComponentProps) {
           </li>
         </ul>
         <p>
-          The full model output (temperature profiles, ice thickness and stratification
-          dates for each of the 17 climate model chains, about 2.5 GB) is on{" "}
-          <a href={DATASET_DOI_URL}>ERIC Open</a>.
+          The full model output (about 2.5 GB) is on <a href={DATASET_DOI_URL}>ERIC Open</a>. It has
+          temperature profiles and ice thickness for every model run, and stratification dates for
+          563 of the 899 runs across all lakes.
         </p>
       </section>
 

@@ -30,7 +30,7 @@ export function yearlyCsv(data: LakeData): string {
     }
   }
   return toCsv(
-    ["depth", "scenario", "year", "mean_degC", "min_degC", "max_degC"],
+    ["depth", "scenario", "year", "median_degC", "min_degC", "max_degC"],
     rows,
   );
 }
@@ -48,7 +48,7 @@ export function seasonalCsv(data: LakeData): string {
     }
   }
   return toCsv(
-    ["depth", "period", "scenario", "day_of_year", "mean_degC", "min_degC", "max_degC"],
+    ["depth", "period", "scenario", "day_of_year", "median_degC", "min_degC", "max_degC"],
     rows,
   );
 }

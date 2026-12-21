@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { describe as describeLake, formatChange, mean, median, movingAverage, quantile, summarise, warmingAcrossLakes, type Lake, type LakeData } from "./data";
+import { BASELINE_END, LEAP_DAY_INDEX, PERIOD_LABEL, describe as describeLake, formatChange, mean, median, movingAverage, quantile, summarise, warmingAcrossLakes, type Lake, type LakeData } from "./data";
 
 describe("movingAverage", () => {
   it("returns the series unchanged for windows of 0 or 1", () => {
@@ -63,11 +63,30 @@ describe("summarise (real data)", () => {
     }
   });
 
-  it("mentions ice cover only for lakes that freeze", () => {
-    const stmoritz = lakes.find((l) => l.slug === "stmoritz")!;
-    const maggiore = lakes.find((l) => l.slug === "maggiore")!;
-    expect(describeLake(stmoritz, summarise(lake("stmoritz")))).toMatch(/Ice cover falls/);
-    expect(describeLake(maggiore, summarise(lake("maggiore")))).not.toMatch(/Ice cover/);
+  it("makes no claim about ice cover, which the summary data do not support", () => {
+    for (const l of lakes) {
+      expect(describeLake(l, summarise(lake(l.slug))), l.slug).not.toMatch(/\bice\b/i);
+    }
+  });
+
+  it("places 29 February where the bottom cycle jumps", () => {
+    // Day-to-day changes at the bottom are small, so on average the leap day stands out most.
+    const jump = new Array(366).fill(0);
+    for (const l of lakes) {
+      for (const cycles of Object.values(lake(l.slug).seasonal.bottom)) {
+        for (const { ave } of Object.values(cycles)) {
+          for (let i = 1; i < 365; i++) jump[i] += Math.abs(ave[i]! - (ave[i - 1]! + ave[i + 1]!) / 2);
+        }
+      }
+    }
+    expect(jump.indexOf(Math.max(...jump))).toBe(LEAP_DAY_INDEX);
+    expect(new Date(Date.UTC(2000, 0, 1 + LEAP_DAY_INDEX)).toISOString()).toMatch(/^2000-02-29/);
+  });
+
+  it("labels the first and last period with the years the data cover", () => {
+    const years = lake("maggiore").yearly.surface.RCP85.x;
+    expect(PERIOD_LABEL.p1).toBe(`${years[0]}–${BASELINE_END}`);
+    expect(PERIOD_LABEL.p4).toBe(`2071–${years[years.length - 1]}`);
   });
 });
 

@@ -71,7 +71,12 @@ function finding(lakes: Lake[], summaries: Record<string, LakeSummary>, depth: D
   const separated = RCPS.slice(1).every(
     (rcp, i) => change(extremes(rcp).least, rcp) > change(extremes(RCPS[i]).most, RCPS[i]),
   );
-  if (separated) text += " The scenario matters more than the lake: the ranges do not overlap.";
+  if (separated) {
+    text +=
+      " The scenario matters more than the lake: the ranges across lakes do not overlap. These figures use " +
+      "the median of the climate model chains; results from individual chains do overlap between " +
+      "neighbouring scenarios.";
+  }
   return text;
 }
 
@@ -139,8 +144,8 @@ export default function Home({ loaderData }: Route.ComponentProps) {
           Projections of water temperature, stratification and ice cover from 1981 to 2099 for{" "}
           {lakes.length} Swiss lakes, from {minAltitude.toLocaleString("en")} to{" "}
           {maxAltitude.toLocaleString("en")} m above sea level. Lake temperatures were simulated with
-          the lake model Simstrat, driven by 17 regional climate model chains from the Swiss
-          climate scenarios CH2018.
+          the lake model Simstrat, driven by regional climate model chains from the Swiss climate
+          scenarios CH2018: 17 for RCP 8.5 and 7 each for RCP 2.6 and RCP 4.5.
         </p>
         <ul className="scenario-list">
           {RCPS.map((rcp) => (

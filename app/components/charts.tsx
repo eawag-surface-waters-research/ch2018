@@ -2,6 +2,7 @@ import * as Plot from "@observablehq/plot";
 import { useCallback } from "react";
 import {
   DEPTH_LABEL,
+  LEAP_DAY_INDEX,
   PERIOD_LABEL,
   RCPS,
   RCP_COLOR,
@@ -32,7 +33,7 @@ const fmt = (v: number | null | undefined, digits = 2) =>
 
 interface SeriesRow {
   rcp: string;
-  mean: number | null;
+  median: number | null;
   min: number | null;
   max: number | null;
 }
@@ -41,7 +42,7 @@ interface SeriesRow {
 const STYLE = { fontSize: "12px", fontFamily: "inherit" };
 
 /**
- * One shaded min–max band and one mean line per scenario. Each scenario gets its own marks
+ * One shaded min–max band and one median line per scenario. Each scenario gets its own marks
  * rather than one mark grouped by colour, which drew bands across series when they share x values.
  */
 function bandsAndLines<T extends SeriesRow>(series: T[][], x: keyof T & string): Plot.Markish[] {
@@ -49,7 +50,7 @@ function bandsAndLines<T extends SeriesRow>(series: T[][], x: keyof T & string):
     ...series.map((rows) =>
       Plot.areaY(rows, { x, y1: "min", y2: "max", fill: "rcp", fillOpacity: 0.15 }),
     ),
-    ...series.map((rows) => Plot.lineY(rows, { x, y: "mean", stroke: "rcp", strokeWidth: 1.75 })),
+    ...series.map((rows) => Plot.lineY(rows, { x, y: "median", stroke: "rcp", strokeWidth: 1.75 })),
   ];
 }
 
@@ -76,13 +77,13 @@ export function YearlyChart({
         return s.x.map((year, i) => ({
           year,
           rcp: RCP_LABEL[rcp],
-          mean: ave[i],
+          median: ave[i],
           min: min[i],
           max: max[i],
         }));
       });
       const rows = series.flat();
-      const defined = rows.filter((d) => d.mean != null);
+      const defined = rows.filter((d) => d.median != null);
       return Plot.plot({
         width,
         height: 380,
@@ -97,10 +98,10 @@ export function YearlyChart({
             defined,
             Plot.pointerX({
               x: "year",
-              y: "mean",
+              y: "median",
               stroke: "rcp",
               title: (d: (typeof rows)[number]) =>
-                `${d.rcp}, ${d.year}\nMean ${fmt(d.mean)} °C\nRange ${fmt(d.min)} to ${fmt(d.max)} °C`,
+                `${d.rcp}, ${d.year}\nMedian ${fmt(d.median)} °C\nRange ${fmt(d.min)} to ${fmt(d.max)} °C`,
             }),
           ),
         ],
@@ -118,7 +119,7 @@ export function YearlyChart({
             Annual mean {DEPTH_LABEL[depth].toLowerCase()} temperature, {lake.name}
           </strong>
           <span>
-            Lines: mean of the climate model ensemble. Shading: range across models.
+            Lines: median of the climate model chains. Shading: range across chains.
             {smoothing > 1 && ` Smoothed with a centred ${smoothing}-year moving average.`}
           </span>
         </>
@@ -147,13 +148,16 @@ export function SeasonalChart({
     (width: number) => {
       const series: (SeriesRow & { date: Date })[][] = rcps.map((rcp) => {
         const s = data.seasonal[depth][period][rcp];
-        return s.ave.map((mean, i) => ({
-          date: new Date(YEAR_START + i * DAY),
-          rcp: RCP_LABEL[rcp],
-          mean,
-          min: s.min[i],
-          max: s.max[i],
-        }));
+        return s.ave
+          .map((median, i) => ({
+            date: new Date(YEAR_START + i * DAY),
+            rcp: RCP_LABEL[rcp],
+            median,
+            min: s.min[i],
+            max: s.max[i],
+          }))
+          // 29 February covers leap years only, which drew a false spike.
+          .filter((_, i) => i !== LEAP_DAY_INDEX);
       });
       const rows = series.flat();
       return Plot.plot({
@@ -167,13 +171,13 @@ export function SeasonalChart({
         marks: [
           ...bandsAndLines(series, "date"),
           Plot.tip(
-            rows.filter((d) => d.mean != null),
+            rows.filter((d) => d.median != null),
             Plot.pointerX({
               x: "date",
-              y: "mean",
+              y: "median",
               stroke: "rcp",
               title: (d: (typeof rows)[number]) =>
-                `${d.rcp}, ${d.date.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}\nMean ${fmt(d.mean)} °C\nRange ${fmt(d.min)} to ${fmt(d.max)} °C`,
+                `${d.rcp}, ${d.date.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}\nMedian ${fmt(d.median)} °C\nRange ${fmt(d.min)} to ${fmt(d.max)} °C`,
             }),
           ),
         ],
@@ -191,7 +195,11 @@ export function SeasonalChart({
             Seasonal cycle of {DEPTH_LABEL[depth].toLowerCase()} temperature, {lake.name},{" "}
             {PERIOD_LABEL[period]}
           </strong>
-          <span>Daily mean over the period. Shading: range across climate models.</span>
+          <span>
+            Each day is the median over the years of the period. Lines: median of the climate model
+            chains. Shading: range across chains. 29 February is left out, as it covers leap years
+            only.
+          </span>
         </>
       }
     />
@@ -224,7 +232,7 @@ export function StratificationChart({
         style: STYLE,
         marginLeft: width < 500 ? 120 : 170,
         marginRight: 36,
-        x: { label: "Average days per year", grid: true, domain: [0, 366] },
+        x: { label: "Median days per year", grid: true, domain: [0, 366] },
         y: { domain: rcps.map((r) => RCP_LABEL[r]), axis: null },
         fy: {
           domain: STRATIFICATION.map((c) => STRATIFICATION_LABEL[c]),
@@ -267,8 +275,11 @@ export function StratificationChart({
             Stratification and ice cover, {lake.name}, {PERIOD_LABEL[period]}
           </strong>
           <span>
-            Ice cover overlaps winter stratification, so the categories can add up to more than
-            365 days.
+            Median days per year. Each category has its own median, and ice cover can overlap the
+            others, so they need not add up to 365. A median of 0 does not mean ice-free: ice can
+            still form in up to half of the years. For some lakes the stratification values come
+            from only one or two model runs, and the ice values appear to come from a single run, so
+            treat them with caution.
           </span>
         </>
       }
@@ -400,8 +411,8 @@ export function WarmingChart({
           <span>
             Change in annual mean {depth} temperature since each lake's own {PERIOD_LABEL.p1} mean,
             smoothed with a centred {smoothing}-year moving average. Lines: median across lakes.
-            Shading: the middle half of the lakes (25th to 75th percentile). Each lake is the mean of
-            the climate model chains. Hover for the full range across lakes.
+            Shading: the middle half of the lakes (25th to 75th percentile). Each lake is the median
+            of the climate model chains. Hover for the full range across lakes.
           </span>
         </>
       }

@@ -27,10 +27,10 @@ export const PERIODS = ["p1", "p2", "p3", "p4"] as const;
 export type Period = (typeof PERIODS)[number];
 
 export const PERIOD_LABEL: Record<Period, string> = {
-  p1: "1980–2011",
+  p1: "1981–2011",
   p2: "2012–2040",
   p3: "2041–2070",
-  p4: "2071–2100",
+  p4: "2071–2099",
 };
 
 export const DEPTHS = ["surface", "bottom"] as const;
@@ -133,6 +133,12 @@ export function mean(values: readonly (number | null)[]): number {
   return count > 0 ? sum / count : NaN;
 }
 
+/**
+ * Position of 29 February in the seasonal cycles, which have one value per calendar day of a leap
+ * year. It is the median of the leap years only, so it does not line up with the days around it.
+ */
+export const LEAP_DAY_INDEX = 59;
+
 export interface ScenarioSummary {
   /** Mean temperature over the first period, °C */
   start: number;
@@ -144,15 +150,14 @@ export interface ScenarioSummary {
 
 export interface LakeSummary {
   temperature: Record<Depth, Record<Rcp, ScenarioSummary>>;
-  /** Average days per year with ice cover, first and last period */
-  ice: Record<Rcp, { start: number; end: number }>;
-  /** Average days per year with summer stratification, first and last period */
+  /** Median days per year with summer stratification, first and last period */
   summer: Record<Rcp, { start: number; end: number }>;
 }
 
 /**
- * Change between the first (1980–2011) and last (2071–2100) period for each scenario.
- * Period means come from the seasonal cycles, which are already averaged over each period.
+ * Change between the first (1981–2011) and last (2071–2099) period for each scenario.
+ * Each value is the average over the year of the seasonal cycle, which is itself the median
+ * across years and climate model chains.
  */
 export function summarise(data: LakeData): LakeSummary {
   const temperature = {} as LakeSummary["temperature"];
@@ -164,19 +169,14 @@ export function summarise(data: LakeData): LakeSummary {
       temperature[depth][rcp] = { start, end, change: end - start };
     }
   }
-  const ice = {} as LakeSummary["ice"];
   const summer = {} as LakeSummary["summer"];
   for (const rcp of RCPS) {
-    ice[rcp] = {
-      start: data.stratification.p1[rcp].ice,
-      end: data.stratification.p4[rcp].ice,
-    };
     summer[rcp] = {
       start: data.stratification.p1[rcp].summer,
       end: data.stratification.p4[rcp].summer,
     };
   }
-  return { temperature, ice, summer };
+  return { temperature, summer };
 }
 
 /** Quantile by linear interpolation between the closest ranks (p from 0 to 1). NaN values are ignored. */
@@ -208,7 +208,7 @@ export interface WarmingPoint {
 }
 
 /**
- * Warming over time across many lakes. Each lake's annual means (ensemble mean) are taken
+ * Warming over time across many lakes. Each lake's annual means (ensemble median) are taken
  * relative to that lake's own mean up to BASELINE_END and smoothed with a centred moving
  * average; then, year by year, the median, quartiles and range across lakes are returned. Years in
  * which any lake has no value are left out, so the band always covers every lake.
@@ -247,19 +247,18 @@ export function formatChange(value: number, digits = 1): string {
   return value > 0 ? `+${rounded}` : rounded.replace("-", "−");
 }
 
-/** A plain-language summary of the projections for one lake, used on the page and in its description. */
+/**
+ * A plain-language summary of the projections for one lake, used on the page and in its description.
+ * Ice cover is left out on purpose: the summary data give medians, where 0 does not mean ice-free,
+ * and they do not match the median across all climate model chains.
+ */
 export function describe(lake: Lake, summary: LakeSummary): string {
   const s = summary.temperature.surface;
   const b = summary.temperature.bottom;
-  let text =
+  return (
     `By ${PERIOD_LABEL.p4}, mean surface water temperature in ${lake.name} is projected to change by ` +
     `${formatChange(s.RCP85.change)} °C under RCP 8.5 and ${formatChange(s.RCP26.change)} °C under RCP 2.6, ` +
     `compared with ${PERIOD_LABEL.p1}. Bottom water changes by ${formatChange(b.RCP85.change)} °C ` +
-    `and ${formatChange(b.RCP26.change)} °C respectively.`;
-  const ice = summary.ice.RCP85;
-  if (ice.start >= 1) {
-    text +=
-      ` Ice cover falls from about ${Math.round(ice.start)} to ${Math.round(ice.end)} days a year under RCP 8.5.`;
-  }
-  return text;
+    `and ${formatChange(b.RCP26.change)} °C respectively.`
+  );
 }
